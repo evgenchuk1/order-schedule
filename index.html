@@ -1209,6 +1209,7 @@ const WH_SUPPLIERS_RAW = `901048|דיפלומט מפיצים (1968) בע"מ-פר
 915733|טמפו-מי עדן|שלישי 12:00 רביעי 13:00;חמישי 12:00 ראשון 12:00
 915807|אסם נסטלה ישראל-מכולת מקורר|שלישי 15:00 רביעי 14:00;רביעי 15:00 חמישי 14:00;חמישי 15:00 ראשון 14:00
 915808|אסם נסטלה ישראל-טבעול|שלישי 15:00 רביעי 15:00;חמישי 15:00 ראשון 15:00
+915841|א.א. מחלב בע"מ (הפצה)|
 920011|שוקוטרייד בע"מ|ראשון 13:00 שלישי 6:00
 920087|תנובה-טירת צבי|ראשון 13:00 שני 10:00;שלישי 13:00 רביעי 10:00
 920147|זוגלובק א|ראשון 12:00 שלישי 10:00
@@ -1255,7 +1256,7 @@ const WH_SUPPLIERS_RAW = `901048|דיפלומט מפיצים (1968) בע"מ-פר
 const WH_SUPPLIERS = {};
 WH_SUPPLIERS_RAW.split('\n').forEach(line=>{
   const [code,name,rows]=line.trim().split('|');
-  WH_SUPPLIERS[code]={name,icon:'🚚',rows:rows.split(';').map(r=>{
+  WH_SUPPLIERS[code]={name,icon:'🚚',rows:(rows||'').split(';').filter(Boolean).map(r=>{
     const [od,ot,dd,dt]=r.split(' ');
     return {od,ot,dd,dt,cat:''};
   })};
@@ -1299,7 +1300,8 @@ function showWarehouseSchedule(code){
   if(!wh) return;
   document.getElementById('whModalTitle').textContent=wh.icon+' '+wh.name;
   document.getElementById('whModalSpec').textContent=wh.spec||'';
-  document.getElementById('whTableBody').innerHTML=wh.rows.map(r=>{
+  document.getElementById('whTableBody').innerHTML=wh.rows.length?'':`<tr class="wh-last"><td colspan="3" style="text-align:center;color:#888">לוז עדיין לא הוזן · קוד ספק ${code}</td></tr>`;
+  if(wh.rows.length)document.getElementById('whTableBody').innerHTML=wh.rows.map(r=>{
     const del=r.dd?`📦 ${r.dd}${r.dt?`<small>${r.dt}</small>`:''}`:'—';
     const cat=r.cat?`<tr class="wh-last"><td colspan="3" class="wh-cat">${catHtml(r.cat,wh.name)}</td></tr>`:'';
     return `<tr${cat?'':' class="wh-last"'}>
