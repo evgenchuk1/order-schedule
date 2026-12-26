@@ -6,8 +6,7 @@ on:
   # Job scheduled for IL summer (UTC+3); in winter it arrives 1h earlier — acceptable.
   # Cloud-only backup for the 06:30 morning summary in case the PC is off —
   # 15-min-precision proximity reminders need Task Scheduler, see notify.py.
-  schedule:
-    - cron: '28 3 * * 0,1,2,3,4,5'   # 06:28 IL → morning summary (Sun-Fri; Fri has 1 order)
+  # Schedule disabled 2026-12-26 — replaced by StoreDay. Manual run only.
   workflow_dispatch: {}   # allow manual trigger for testing
 
 jobs:
